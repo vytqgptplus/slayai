@@ -1,7 +1,9 @@
-export { TemplateCard } from './template-card';
-export { CategoryPill } from './category-pill';
-export { BottomNav } from './bottom-nav';
-export { Header } from './header';
-export { UploadZone } from './upload-zone';
-export { TemplateDetail } from './template-detail';
-export { GeneratorModal } from './generator-modal';
+export { AuthHeader } from './AuthHeader'
+export { BottomNav } from './BottomNav'
+export { ProtectedRoute } from './ProtectedRoute'
+export { Header } from './header'
+export { TemplateCard } from './template-card'
+export { CategoryPill } from './category-pill'
+export { TemplateDetail } from './template-detail'
+export { UploadZone } from './upload-zone'
+export { GeneratorModal } from './generator-modal'
