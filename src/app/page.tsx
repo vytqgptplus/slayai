@@ -1,65 +1,175 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Header, BottomNav, TemplateCard, CategoryPill } from '@/components/user';
+import { TemplateDetail, UploadZone, GeneratorModal } from '@/components/user';
+import { ToastContainer } from '@/components/ui';
+import { TemplateCardSkeleton } from '@/components/ui';
+import { useAppStore } from '@/store';
+import { mockTemplates, getTemplatesByCategory, categoryLabels } from '@/data/mock-data';
+import { TemplateCategory, type Template } from '@/types';
+
+export default function UserFeedPage() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [detailTemplate, setDetailTemplate] = useState<Template | null>(null);
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
+  const [isUploadOpen, setIsUploadOpen] = useState(false);
+  
+  const { 
+    filters, 
+    setFilters, 
+    selectedTemplate,
+    setSelectedTemplate,
+    uploadedImage,
+    setUploadedImage,
+    isGeneratorOpen,
+    openGenerator,
+    closeGenerator,
+    reset,
+  } = useAppStore();
+
+  const categories = Object.values(TemplateCategory);
+  const templates = filters.category === TemplateCategory.ALL 
+    ? mockTemplates.filter(t => t.status === 'approved')
+    : getTemplatesByCategory(filters.category);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleTemplateClick = (template: Template) => {
+    setDetailTemplate(template);
+    setIsDetailOpen(true);
+  };
+
+  const handleUseTemplate = () => {
+    if (detailTemplate) {
+      setSelectedTemplate(detailTemplate);
+    }
+    setIsDetailOpen(false);
+    setIsUploadOpen(true);
+  };
+
+  const handleUploadComplete = (imageUrl: string) => {
+    setUploadedImage(imageUrl);
+    setIsUploadOpen(false);
+    openGenerator();
+  };
+
+  const handleGeneratorClose = () => {
+    closeGenerator();
+    reset();
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-background pb-20">
+      <Header />
+      
+      {/* Categories */}
+      <div className="sticky top-16 z-20 bg-background/80 backdrop-blur-lg border-b border-border">
+        <div className="px-4 py-3">
+          <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+            {categories.map((category, index) => (
+              <CategoryPill
+                key={category}
+                label={categoryLabels[category]}
+                isActive={filters.category === category}
+                onClick={() => setFilters({ category })}
+                index={index}
+              />
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      {/* Template Grid */}
+      <main className="px-4 py-4">
+        <div className="grid grid-cols-2 gap-3">
+          {isLoading ? (
+            Array.from({ length: 6 }).map((_, i) => (
+              <TemplateCardSkeleton key={i} />
+            ))
+          ) : (
+            templates.map((template, index) => (
+              <TemplateCard
+                key={template.id}
+                template={template}
+                index={index}
+                onClick={() => handleTemplateClick(template)}
+              />
+            ))
+          )}
         </div>
       </main>
+
+      {/* Template Detail Modal */}
+      <AnimatePresence>
+        {isDetailOpen && detailTemplate && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/90 z-50"
+            onClick={() => setIsDetailOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: '100%' }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              className="absolute bottom-0 left-0 right-0 max-h-[90vh] overflow-y-auto bg-background-secondary rounded-t-3xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <TemplateDetail
+                template={detailTemplate}
+                onClose={() => setIsDetailOpen(false)}
+                onUse={handleUseTemplate}
+                onLike={() => {}}
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Upload Modal */}
+      <AnimatePresence>
+        {isUploadOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => setIsUploadOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-background-secondary rounded-2xl w-full max-w-md p-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h2 className="text-xl font-bold text-text mb-4">Upload Your Photo</h2>
+              <UploadZone
+                onUpload={handleUploadComplete}
+                onClose={() => setIsUploadOpen(false)}
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Generator Modal */}
+      <GeneratorModal
+        isOpen={isGeneratorOpen}
+        onClose={handleGeneratorClose}
+        template={selectedTemplate || detailTemplate}
+        uploadedImage={uploadedImage}
+      />
+
+      <BottomNav />
+      <ToastContainer />
     </div>
   );
 }

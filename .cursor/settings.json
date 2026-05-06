@@ -1,0 +1,22 @@
+{
+  "plugins": {
+    "clerk": {
+      "enabled": true
+    },
+    "supabase": {
+      "enabled": true
+    },
+    "cursor-sdk": {
+      "enabled": true
+    },
+    "render": {
+      "enabled": true
+    },
+    "postman": {
+      "enabled": true
+    },
+    "continual-learning": {
+      "enabled": true
+    }
+  }
+}

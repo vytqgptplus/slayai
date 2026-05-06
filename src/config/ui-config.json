@@ -1,0 +1,156 @@
+{
+  "components": {
+    "button": {
+      "primary": {
+        "background": "linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)",
+        "textColor": "#FFFFFF",
+        "padding": "12px 24px",
+        "borderRadius": "12px",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "height": "48px",
+        "shadow": "0 4px 16px rgba(139, 92, 246, 0.3)"
+      },
+      "secondary": {
+        "background": "transparent",
+        "textColor": "#FAFAFA",
+        "border": "1px solid #3F3F46",
+        "padding": "12px 24px",
+        "borderRadius": "12px",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "height": "48px"
+      },
+      "ghost": {
+        "background": "transparent",
+        "textColor": "#A1A1AA",
+        "padding": "8px 16px",
+        "borderRadius": "8px",
+        "fontSize": "14px",
+        "fontWeight": "500"
+      },
+      "icon": {
+        "background": "#27272A",
+        "textColor": "#FAFAFA",
+        "borderRadius": "9999px",
+        "size": "44px",
+        "iconSize": "20px"
+      },
+      "floating": {
+        "background": "linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)",
+        "textColor": "#FFFFFF",
+        "borderRadius": "9999px",
+        "size": "56px",
+        "iconSize": "24px",
+        "shadow": "0 4px 20px rgba(139, 92, 246, 0.4)"
+      }
+    },
+    "card": {
+      "template": {
+        "background": "#18181B",
+        "borderRadius": "16px",
+        "padding": "0px",
+        "overflow": "hidden",
+        "border": "1px solid #3F3F46"
+      },
+      "stats": {
+        "background": "#18181B",
+        "borderRadius": "12px",
+        "padding": "20px",
+        "border": "1px solid #3F3F46"
+      },
+      "category": {
+        "background": "#27272A",
+        "borderRadius": "9999px",
+        "padding": "8px 16px",
+        "fontSize": "14px",
+        "fontWeight": "500"
+      },
+      "categoryActive": {
+        "background": "linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)",
+        "textColor": "#FFFFFF",
+        "borderRadius": "9999px",
+        "padding": "8px 16px",
+        "fontSize": "14px",
+        "fontWeight": "600"
+      }
+    },
+    "input": {
+      "text": {
+        "background": "#18181B",
+        "textColor": "#FAFAFA",
+        "border": "1px solid #3F3F46",
+        "borderRadius": "8px",
+        "padding": "12px 16px",
+        "height": "48px",
+        "fontSize": "14px",
+        "placeholderColor": "#71717A"
+      },
+      "focused": {
+        "border": "1px solid #8B5CF6",
+        "shadow": "0 0 0 3px rgba(139, 92, 246, 0.2)"
+      }
+    },
+    "modal": {
+      "overlay": {
+        "background": "rgba(0, 0, 0, 0.8)",
+        "backdropFilter": "blur(8px)"
+      },
+      "content": {
+        "background": "#18181B",
+        "borderRadius": "24px",
+        "padding": "24px",
+        "maxWidth": "480px"
+      }
+    },
+    "navigation": {
+      "bottomNav": {
+        "background": "#18181B",
+        "borderTop": "1px solid #3F3F46",
+        "height": "72px",
+        "paddingBottom": "env(safe-area-inset-bottom)"
+      },
+      "navItem": {
+        "active": {
+          "color": "#8B5CF6"
+        },
+        "inactive": {
+          "color": "#71717A"
+        }
+      },
+      "sidebar": {
+        "background": "#18181B",
+        "width": "256px",
+        "borderRight": "1px solid #3F3F46"
+      }
+    },
+    "upload": {
+      "dropzone": {
+        "background": "#18181B",
+        "border": "2px dashed #3F3F46",
+        "borderRadius": "16px",
+        "padding": "48px",
+        "textColor": "#A1A1AA"
+      },
+      "dropzoneActive": {
+        "border": "2px dashed #8B5CF6",
+        "background": "rgba(139, 92, 246, 0.1)"
+      }
+    },
+    "skeleton": {
+      "background": "#27272A",
+      "highlight": "#3F3F46",
+      "borderRadius": "12px"
+    }
+  },
+  "layout": {
+    "container": {
+      "maxWidth": "1200px",
+      "paddingX": "16px"
+    },
+    "grid": {
+      "templateColumns": "repeat(2, 1fr)",
+      "gap": "12px"
+    }
+  }
+}
